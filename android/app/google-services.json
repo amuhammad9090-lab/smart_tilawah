@@ -1,0 +1,63 @@
+{
+  "project_info": {
+    "project_number": "272053007987",
+    "project_id": "smart-tilawah",
+    "storage_bucket": "smart-tilawah.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:272053007987:android:e121868f575717d18ddc06",
+        "android_client_info": {
+          "package_name": "com.mirailabs.smart_tilawah"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "272053007987-non51799ijen3u4muelkjip3is2qat8r.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mirailabs.smart_tilawah",
+            "certificate_hash": "661a8c538a3bfe682ec2bf1d27d46bf5ce4fe7e0"
+          }
+        },
+        {
+          "client_id": "272053007987-pnpm0a0lv9n3m9q78abusnmesh38gtg4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mirailabs.smart_tilawah",
+            "certificate_hash": "5cdd1456d9fa3964ed585b3a824e7aec9f78f86c"
+          }
+        },
+        {
+          "client_id": "272053007987-r49ba5nddmht8pf9nurokleirifqud2s.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mirailabs.smart_tilawah",
+            "certificate_hash": "d4584aff3628eb917871dfedd1aa781bbc38d0f3"
+          }
+        },
+        {
+          "client_id": "272053007987-8bl6ovthff1tjan20k2laa4gem0bagb5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB4Tp_bqPeuJsOdtxPJqoqMdRDTEqmCnJ4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "272053007987-8bl6ovthff1tjan20k2laa4gem0bagb5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
