@@ -8,29 +8,30 @@ build/
 .flutter-plugins-dependencies
 .metadata
 
-#vscode
-.vscode/
+# Firebase
+**/google-services.json
+**/GoogleService-Info.plist
 
-# Generated plugin registrant / localization files
-*.g.dart
-*.freezed.dart
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
 
 # Android
 android/.gradle/
 android/local.properties
 android/key.properties
-
-# Android Studio / IntelliJ
-*.iml
-.idea/
-
-# Generated Android build files
 android/app/build/
 android/build/
 android/.cxx/
 android/.kotlin/
 
-# Keystore / signing credentials
+# Android Studio / IntelliJ
+.idea/
+*.iml
+
+# Android signing credentials
 *.jks
 *.keystore
 *.p12
@@ -70,18 +71,16 @@ linux/flutter/generated_plugin_registrant.cc
 linux/flutter/generated_plugin_registrant.h
 linux/flutter/generated_plugins.cmake
 
-# Environment / secret files
+# Generated Dart files
+*.g.dart
+*.freezed.dart
+
+# Environment / secrets
 .env
 .env.*
 !.env.example
 
-# VS Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/launch.json
-!.vscode/extensions.json
-
-# Logs / Temporary files
+# Logs / temporary files
 *.log
 *.tmp
 *.temp
@@ -98,10 +97,5 @@ coverage/
 *.apk
 *.aab
 
-# Dart tooling
-pubspec.lock
-
-# Keep pubspec.lock for Flutter applications.
-# If this is an application (Smart Tilawah), remove the
-# following line so the lockfile is committed.
-.vscode
+# Temporary project files
+lib.zip
