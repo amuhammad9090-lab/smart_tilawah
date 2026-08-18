@@ -8,6 +8,9 @@ build/
 .flutter-plugins-dependencies
 .metadata
 
+#vscode
+.vscode/
+
 # Generated plugin registrant / localization files
 *.g.dart
 *.freezed.dart
@@ -101,3 +104,4 @@ pubspec.lock
 # Keep pubspec.lock for Flutter applications.
 # If this is an application (Smart Tilawah), remove the
 # following line so the lockfile is committed.
+.vscode
