@@ -12,6 +12,7 @@ class AppListItem extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback? onTap;
+  final Widget? trailing; // default: chevron kalau onTap ada, kosong kalau gak
 
   const AppListItem({
     super.key,
@@ -19,6 +20,7 @@ class AppListItem extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.onTap,
+    this.trailing,
   });
 
   @override
@@ -53,7 +55,10 @@ class AppListItem extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Icon(Icons.chevron_right_rounded, color: AppTheme.textMuted(context)),
+            trailing ??
+                (onTap != null
+                    ? Icon(Icons.chevron_right_rounded, color: AppTheme.textMuted(context))
+                    : const SizedBox.shrink()),
           ],
         ),
       ),

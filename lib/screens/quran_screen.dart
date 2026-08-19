@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../utils/theme.dart';
+import '../widgets/ui/ui_kit.dart';
 
 class QuranScreen extends StatefulWidget {
   const QuranScreen({super.key});
@@ -108,9 +109,11 @@ class _QuranScreenState extends State<QuranScreen> {
           children: [
             _buildHeader(context),
             Expanded(
-              child: ListView.builder(
+              child: ListView.separated(
                 padding: const EdgeInsets.fromLTRB(20, _cardGapAfter, 20, 24),
                 itemCount: _surahs.length,
+                separatorBuilder: (context, _) =>
+                    Divider(height: 1, color: AppTheme.divider(context)),
                 itemBuilder: (context, index) {
                   return _buildSurahCard(_surahs[index]);
                 },
@@ -264,20 +267,14 @@ class _QuranScreenState extends State<QuranScreen> {
                       ],
                     ),
                   ),
-                  ElevatedButton(
+                  AppButton.primary(
+                    label: 'Lanjutkan',
                     onPressed: () {
                       final alKahf = _surahs.firstWhere((s) => s.name == 'Al-Kahf');
                       _showSurahDetail(alKahf);
                     },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.accentOrange,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 10,
-                      ),
-                    ),
-                    child: const Text('Lanjutkan'),
+                    small: true,
+                    expand: false,
                   ),
                 ],
               ),
@@ -289,54 +286,36 @@ class _QuranScreenState extends State<QuranScreen> {
   }
 
   Widget _buildSurahCard(Surah surah) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        leading: Container(
-          width: 45,
-          height: 45,
-          decoration: BoxDecoration(
-            color: AppTheme.lightAccent,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Center(
-            child: Text(
-              '${surah.number}',
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                color: AppTheme.primaryNavy,
-                fontSize: 16,
-              ),
+    return AppListItem(
+      leading: Container(
+        width: 45,
+        height: 45,
+        decoration: BoxDecoration(
+          color: AppTheme.lightAccent,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Center(
+          child: Text(
+            '${surah.number}',
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              color: AppTheme.primaryNavy,
+              fontSize: 16,
             ),
           ),
         ),
-        title: Text(
-          surah.name,
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 16,
-          ),
-        ),
-        subtitle: Text(
-          '${surah.revelation} • ${surah.verses} ayat',
-          style: TextStyle(
-            fontSize: 13,
-            color: AppTheme.textMuted(context),
-          ),
-        ),
-        trailing: Text(
-          surah.arabicName,
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: AppTheme.primaryNavy,
-          ),
-        ),
-        onTap: () {
-          _showSurahDetail(surah);
-        },
       ),
+      title: surah.name,
+      subtitle: '${surah.revelation} • ${surah.verses} ayat',
+      trailing: Text(
+        surah.arabicName,
+        style: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+          color: AppTheme.primaryNavy,
+        ),
+      ),
+      onTap: () => _showSurahDetail(surah),
     );
   }
 
@@ -426,26 +405,18 @@ class _QuranScreenState extends State<QuranScreen> {
               child: Row(
                 children: [
                   Expanded(
-                    child: OutlinedButton.icon(
+                    child: AppButton.secondary(
+                      icon: Icons.play_arrow_rounded,
+                      label: 'Putar Audio',
                       onPressed: () {},
-                      icon: const Icon(Icons.play_arrow_rounded),
-                      label: const Text('Putar Audio'),
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        side: const BorderSide(color: AppTheme.primaryNavy),
-                        foregroundColor: AppTheme.primaryNavy,
-                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: ElevatedButton.icon(
+                    child: AppButton.primary(
+                      icon: Icons.menu_book_rounded,
+                      label: 'Baca',
                       onPressed: () {},
-                      icon: const Icon(Icons.menu_book_rounded),
-                      label: const Text('Baca'),
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                      ),
                     ),
                   ),
                 ],
@@ -492,20 +463,16 @@ class _QuranScreenState extends State<QuranScreen> {
     String subtitle,
     VoidCallback onTap,
   ) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        leading: Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: AppTheme.lightAccent,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Icon(icon, color: AppTheme.primaryNavy),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: AppListItem(
+        leading: AppCardIcon(
+          icon: icon,
+          background: AppTheme.lavender,
+          foreground: AppTheme.primaryNavy,
         ),
-        title: Text(title),
-        subtitle: Text(subtitle),
-        trailing: const Icon(Icons.chevron_right_rounded),
+        title: title,
+        subtitle: subtitle,
         onTap: onTap,
       ),
     );

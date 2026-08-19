@@ -15,6 +15,7 @@ class AppCircularProgress extends StatelessWidget {
   final String? caption;
   final String? subCaption;
   final Color color;
+  final Color? textColor;
 
   const AppCircularProgress({
     super.key,
@@ -23,6 +24,7 @@ class AppCircularProgress extends StatelessWidget {
     this.caption,
     this.subCaption,
     this.color = AppTheme.accentOrange,
+    this.textColor,
   });
 
   @override
@@ -52,7 +54,7 @@ class AppCircularProgress extends StatelessWidget {
                 style: TextStyle(
                   fontSize: size * 0.2,
                   fontWeight: FontWeight.w800,
-                  color: AppTheme.text(context),
+                  color: textColor ?? AppTheme.text(context),
                 ),
               ),
             ],

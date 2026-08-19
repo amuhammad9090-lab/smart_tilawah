@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import '../services/auth_service.dart';
 import '../utils/theme.dart';
+import '../widgets/ui/ui_kit.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -31,59 +32,15 @@ class ProfileScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     // Subscription
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: AppTheme.accentOrange.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: AppTheme.accentOrange.withValues(alpha: 0.3),
-                        ),
+                    AppCard.highlight(
+                      iconSlot: const Icon(
+                        Icons.workspace_premium_rounded,
+                        color: Color(0xFFB5762E),
+                        size: 30,
                       ),
-                      child: Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color:
-                                  AppTheme.accentOrange.withValues(alpha: 0.3),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: const Icon(
-                              Icons.workspace_premium_rounded,
-                              color: AppTheme.darkNavy,
-                              size: 30,
-                            ),
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Smart Tilawah Pro',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppTheme.text(context),
-                                  ),
-                                ),
-                                Text(
-                                  'Premium hingga 31 Des 2026',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    color: AppTheme.textMuted(context),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const Icon(
-                            Icons.chevron_right_rounded,
-                            color: AppTheme.darkNavy,
-                          ),
-                        ],
-                      ),
+                      title: 'Smart Tilawah Pro',
+                      subtitle: 'Premium hingga 31 Des 2026',
+                      onTap: () {},
                     ),
                     const SizedBox(height: 24),
 
@@ -328,29 +285,16 @@ class ProfileScreen extends StatelessWidget {
     String subtitle,
     VoidCallback onTap,
   ) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        leading: Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: AppTheme.lightAccent,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Icon(icon, color: AppTheme.primaryNavy),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: AppListItem(
+        leading: AppCardIcon(
+          icon: icon,
+          background: AppTheme.lavender,
+          foreground: AppTheme.primaryNavy,
         ),
-        title: Text(
-          title,
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 15,
-          ),
-        ),
-        subtitle: Text(
-          subtitle,
-          style: const TextStyle(fontSize: 13),
-        ),
-        trailing: const Icon(Icons.chevron_right_rounded),
+        title: title,
+        subtitle: subtitle,
         onTap: onTap,
       ),
     );

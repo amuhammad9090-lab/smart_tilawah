@@ -6,6 +6,7 @@ import '../services/setoran_history_service.dart';
 import '../utils/app_colors.dart';
 import '../utils/constants.dart';
 import '../utils/theme.dart';
+import '../widgets/ui/ui_kit.dart';
 import 'quran_screen.dart';
 import 'setoran_bacaan_screen.dart';
 import 'tahsin_learning_screen.dart';
@@ -157,12 +158,10 @@ class _LearningScreenState extends State<LearningScreen> {
                                     color: AppTheme.text(context),
                                   ),
                                 ),
-                                TextButton(
+                                AppButton.text(
+                                  label: 'Lihat Semua',
                                   onPressed: () =>
                                       Get.to(() => const QuranScreen()),
-                                  style: TextButton.styleFrom(
-                                      foregroundColor: AppTheme.accentOrange),
-                                  child: const Text('Lihat Semua'),
                                 ),
                               ],
                             ),
@@ -214,17 +213,10 @@ class _LearningScreenState extends State<LearningScreen> {
                                     const SizedBox(height: 16),
                                     SizedBox(
                                       width: double.infinity,
-                                      child: ElevatedButton(
+                                      child: AppButton.primary(
+                                        label: 'Mulai Murajaah',
                                         onPressed: () =>
                                             Get.to(() => const QuranScreen()),
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor:
-                                              AppTheme.accentOrange,
-                                          foregroundColor: Colors.white,
-                                          padding: const EdgeInsets.symmetric(
-                                              vertical: 14),
-                                        ),
-                                        child: const Text('Mulai Murajaah'),
                                       ),
                                     ),
                                   ],
@@ -245,12 +237,10 @@ class _LearningScreenState extends State<LearningScreen> {
                                     color: AppTheme.text(context),
                                   ),
                                 ),
-                                TextButton(
+                                AppButton.text(
+                                  label: 'Lihat Semua',
                                   onPressed: () =>
                                       Get.to(() => const SetoranBacaanScreen()),
-                                  style: TextButton.styleFrom(
-                                      foregroundColor: AppTheme.accentOrange),
-                                  child: const Text('Lihat Semua'),
                                 ),
                               ],
                             ),
@@ -321,82 +311,13 @@ class _LearningScreenState extends State<LearningScreen> {
 
   // Kartu 1 tahap alur belajar.
   Widget _buildAlurCard(BuildContext context, AlurItem alur) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: AppListItem(
+        leading: AppListNumberBadge(number: '${alur.step}', color: alur.color),
+        title: alur.title,
+        subtitle: alur.subtitle,
         onTap: alur.onTap,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: Stack(
-            children: [
-              Positioned(
-                right: -10,
-                bottom: -10,
-                child: Icon(
-                  alur.icon,
-                  size: 56,
-                  color: alur.color.withValues(alpha: 0.12),
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: 36,
-                      height: 36,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: alur.color,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text(
-                        '${alur.step}',
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            alur.title,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: AppTheme.text(context),
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            alur.subtitle,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppTheme.textMuted(context),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Icon(Icons.chevron_right_rounded,
-                        color: AppTheme.textMuted(context)),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -434,18 +355,10 @@ class _LearningScreenState extends State<LearningScreen> {
                   TextStyle(fontSize: 11, color: AppTheme.textMuted(context)),
             ),
             const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () => Get.to(() => const SetoranBacaanScreen()),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.accentOrange,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  textStyle: const TextStyle(fontSize: 12),
-                ),
-                child: const Text('Setor sekarang'),
-              ),
+            AppButton.primary(
+              label: 'Setor sekarang',
+              onPressed: () => Get.to(() => const SetoranBacaanScreen()),
+              small: true,
             ),
           ],
         ),
@@ -771,20 +684,9 @@ class _LearningScreenState extends State<LearningScreen> {
             ],
           ),
           const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () => Get.toNamed('/riwayat-setoran'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.accentOrange,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 13),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
-              ),
-              child: const Text('Lihat kemajuan',
-                  style: TextStyle(fontWeight: FontWeight.w600)),
-            ),
+          AppButton.primary(
+            label: 'Lihat kemajuan',
+            onPressed: () => Get.toNamed('/riwayat-setoran'),
           ),
         ],
       ),

@@ -4,11 +4,11 @@ import 'package:get/get.dart';
 import '../models/schedule_module.dart';
 import '../services/auth_service.dart';
 import '../services/schedule_service.dart';
+import '../widgets/ui/ui_kit.dart';
 import '../services/setoran_history_service.dart';
 import '../utils/app_colors.dart';
 import '../utils/schedule_modules.dart';
 import '../utils/theme.dart';
-import '../widgets/feature_card.dart';
 import 'learning_screen.dart';
 import 'quran_screen.dart';
 import 'profile_screen.dart';
@@ -276,15 +276,28 @@ class HomeTab extends StatelessWidget {
                       ),
                       const SizedBox(height: 16),
 
-                      FeatureCard(
-                        icon: Icons.fact_check_rounded,
+                      AppCard.basic(
+                        iconSlot: const AppCardIcon(
+                          icon: Icons.fact_check_rounded,
+                          background: AppColors.orangeSoftBg,
+                          foreground: AppColors.orangeSoftIcon,
+                        ),
                         title: 'Riwayat & Catatan Kesalahan Setoran',
-                        iconBg: AppColors.orangeSoftBg,
-                        iconColor: AppColors.orangeSoftIcon,
                         onTap: () => Get.toNamed('/riwayat-setoran'),
                       ),
                       const SizedBox(height: 12),
-                      const _ProgresBelajarCard(),
+                      Obx(() => AppCard.basic(
+                            iconSlot: const AppCardIcon(
+                              icon: Icons.local_fire_department_rounded,
+                              background: AppTheme.lavender,
+                              foreground: AppTheme.primaryNavy,
+                            ),
+                            title: 'Progres Belajar',
+                            subtitle: SetoranHistoryService.to.averageScore > 0
+                                ? 'Skor rata-rata ${SetoranHistoryService.to.averageScore.toStringAsFixed(1)}'
+                                : 'Belum ada data',
+                            onTap: () => Get.toNamed('/riwayat-setoran'),
+                          )),
                     ],
                   ),
                 ),
@@ -507,26 +520,11 @@ class HomeTab extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: Stack(
-                      children: [
-                        IconButton(
-                          icon: Icon(Icons.notifications_rounded,
-                              color: AppTheme.text(context)),
-                          onPressed: () => Get.toNamed('/notifikasi'),
-                        ),
-                        Positioned(
-                          top: 10,
-                          right: 10,
-                          child: Container(
-                            width: 8,
-                            height: 8,
-                            decoration: const BoxDecoration(
-                              color: AppTheme.accentOrange,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        ),
-                      ],
+                    child: AppIconBadge(
+                      icon: Icons.notifications_rounded,
+                      showDot: true,
+                      iconColor: AppTheme.text(context),
+                      onTap: () => Get.toNamed('/notifikasi'),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -603,7 +601,6 @@ class _DailyProgressCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final percent = (progress * 100).toInt();
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -624,33 +621,10 @@ class _DailyProgressCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(
-                width: 44,
-                height: 44,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    SizedBox(
-                      width: 44,
-                      height: 44,
-                      child: CircularProgressIndicator(
-                        value: progress,
-                        strokeWidth: 4,
-                        backgroundColor: Colors.white.withValues(alpha: 0.15),
-                        valueColor: const AlwaysStoppedAnimation<Color>(
-                            AppTheme.accentOrange),
-                      ),
-                    ),
-                    Text(
-                      '$percent%',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 11,
-                      ),
-                    ),
-                  ],
-                ),
+              AppCircularProgress(
+                value: progress,
+                size: 44,
+                textColor: Colors.white,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -666,24 +640,11 @@ class _DailyProgressCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              ElevatedButton(
+              AppButton.primary(
+                label: 'Lihat Progres',
                 onPressed: onLihatProgres,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.accentOrange,
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                ),
-                child: const Text(
-                  'Lihat Progres',
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
-                ),
+                small: true,
+                expand: false,
               ),
             ],
           ),
@@ -937,91 +898,12 @@ class _ContinueLearningCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(
-                color: AppTheme.accentOrange,
-                borderRadius: BorderRadius.circular(30),
-              ),
-              child: const Text(
-                'Lanjut',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 13),
-              ),
+            AppButton.primary(
+              label: 'Lanjut',
+              onPressed: () => Get.toNamed(_routeName),
+              small: true,
+              expand: false,
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Kartu "Progres Belajar" di grid Akses Cepat.
-class _ProgresBelajarCard extends StatelessWidget {
-  const _ProgresBelajarCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () => Get.toNamed('/riwayat-setoran'),
-      borderRadius: BorderRadius.circular(18),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: AppTheme.card(context),
-          borderRadius: BorderRadius.circular(18),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppTheme.lightAccent,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.local_fire_department_rounded,
-                  color: AppTheme.primaryNavy, size: 22),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Progres Belajar',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: AppTheme.text(context),
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Obx(() {
-                    final avg = SetoranHistoryService.to.averageScore;
-                    return Text(
-                      avg > 0
-                          ? 'Skor rata-rata ${avg.toStringAsFixed(1)}'
-                          : 'Belum ada data',
-                      style: TextStyle(
-                          fontSize: 12, color: AppTheme.textMuted(context)),
-                    );
-                  }),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            Icon(Icons.chevron_right_rounded,
-                color: AppTheme.textMuted(context)),
           ],
         ),
       ),

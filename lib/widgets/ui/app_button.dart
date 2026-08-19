@@ -20,6 +20,7 @@ class AppButton extends StatelessWidget {
   final bool isLoading;
   final IconData? icon;
   final bool expand;
+  final bool small;
 
   const AppButton.primary({
     super.key,
@@ -28,6 +29,7 @@ class AppButton extends StatelessWidget {
     this.isLoading = false,
     this.icon,
     this.expand = true,
+    this.small = false,
   }) : _variant = _AppButtonVariant.primary;
 
   const AppButton.secondary({
@@ -37,6 +39,7 @@ class AppButton extends StatelessWidget {
     this.isLoading = false,
     this.icon,
     this.expand = true,
+    this.small = false,
   }) : _variant = _AppButtonVariant.secondary;
 
   const AppButton.text({
@@ -46,6 +49,7 @@ class AppButton extends StatelessWidget {
     this.isLoading = false,
     this.icon,
     this.expand = false,
+    this.small = false,
   }) : _variant = _AppButtonVariant.text;
 
   bool get _isDisabled => onPressed == null || isLoading;
@@ -87,11 +91,16 @@ class AppButton extends StatelessWidget {
             disabledBackgroundColor: AppTheme.divider(context),
             disabledForegroundColor: AppTheme.textMuted(context),
             elevation: 0,
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+            padding: small
+                ? const EdgeInsets.symmetric(horizontal: 16, vertical: 9)
+                : const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(small ? 20 : 28),
             ),
-            textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            textStyle: TextStyle(
+              fontSize: small ? 13 : 16,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           child: child,
         );
@@ -106,11 +115,16 @@ class AppButton extends StatelessWidget {
               color: _isDisabled ? AppTheme.divider(context) : AppTheme.accentOrange,
               width: 1.5,
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+            padding: small
+                ? const EdgeInsets.symmetric(horizontal: 16, vertical: 9)
+                : const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(small ? 20 : 28),
             ),
-            textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            textStyle: TextStyle(
+              fontSize: small ? 13 : 16,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           child: child,
         );

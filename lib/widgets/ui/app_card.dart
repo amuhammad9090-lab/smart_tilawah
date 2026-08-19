@@ -83,7 +83,7 @@ class AppCard extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                       color: AppTheme.text(context),
                     ),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
