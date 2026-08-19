@@ -30,7 +30,6 @@ import 'services/setoran_history_service.dart';
 import 'services/theme_service.dart';
 import 'utils/theme.dart';
 
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -45,7 +44,8 @@ void main() async {
     await Firebase.initializeApp();
   } catch (e) {
     if (kDebugMode) {
-      debugPrint('Firebase init skipped/failed (google-services.json belum ada?): $e');
+      debugPrint(
+          'Firebase init skipped/failed (google-services.json belum ada?): $e');
     }
   }
 
@@ -114,7 +114,8 @@ class MyApp extends StatelessWidget {
 
         // Setoran Routes
         GetPage(name: '/setoran', page: () => const SetoranBacaanScreen()),
-        GetPage(name: '/riwayat-setoran', page: () => const SetoranHistoryScreen()),
+        GetPage(
+            name: '/riwayat-setoran', page: () => const SetoranHistoryScreen()),
 
         // Dev-only — preview UI kit baru (lihat Pengaturan > Developer).
         GetPage(name: '/ui-kit', page: () => const UiKitShowcaseScreen()),

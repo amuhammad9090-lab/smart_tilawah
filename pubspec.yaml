@@ -78,8 +78,5 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/images/
     - assets/icons/icon.png
-    - assets/audio/
-    - assets/quran/
     - assets/fonts/
